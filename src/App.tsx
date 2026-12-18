@@ -42,6 +42,14 @@ function loadImageFile(file: File): Promise<LoadedSource> {
   });
 }
 
+function formatTodayDDMMYYYY(): string {
+  const now = new Date();
+  const dd = String(now.getDate()).padStart(2, '0');
+  const mm = String(now.getMonth() + 1).padStart(2, '0');
+  const yyyy = now.getFullYear();
+  return `${dd}-${mm}-${yyyy}`;
+}
+
 export function App() {
   const [preset, setPreset] = useState<PortalPreset>(() => resolvePresetFromLocation(window.location.pathname));
   const [sources, setSources] = useState<LoadedSource[]>([]);
@@ -50,8 +58,8 @@ export function App() {
   const [minKB, setMinKB] = useState<number>(preset.minKB);
   const [maxKB, setMaxKB] = useState<number>(preset.maxKB);
   const [addDateStamp, setAddDateStamp] = useState<boolean>(preset.id === 'ssc-photo');
-  const [stampName, setStampName] = useState<string>('SAYAN DAS');
-  const [stampDate, setStampDate] = useState<string>('18-12-2026');
+  const [stampName, setStampName] = useState<string>('');
+  const [stampDate, setStampDate] = useState<string>(() => formatTodayDDMMYYYY());
   const [enhanceContrast, setEnhanceContrast] = useState<boolean>(false);
 
   const [imgOutput, setImgOutput] = useState<ProcessedImageOutput | null>(null);
@@ -335,6 +343,7 @@ export function App() {
                       id="fk-name"
                       type="text"
                       value={stampName}
+                      placeholder="Enter candidate name"
                       onChange={(e) => setStampName(e.target.value)}
                     />
                   </div>
@@ -344,6 +353,7 @@ export function App() {
                       id="fk-date"
                       type="text"
                       value={stampDate}
+                      placeholder="DD-MM-YYYY"
                       onChange={(e) => setStampDate(e.target.value)}
                     />
                   </div>
