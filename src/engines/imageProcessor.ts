@@ -150,7 +150,7 @@ export async function processImageToTargetKB(
     ctx.textAlign = 'center';
     const nameFont = Math.max(11, Math.round(stampH * 0.34));
     const dateFont = Math.max(10, Math.round(stampH * 0.31));
-    const cleanName = (options.stampName.trim() || 'CANDIDATE NAME').toUpperCase();
+    const cleanName = (options.stampName.trim() || 'formkitindia').toUpperCase();
     const cleanDate = options.stampDate.trim() || '01-12-2026';
 
     ctx.font = `700 ${nameFont}px sans-serif`;

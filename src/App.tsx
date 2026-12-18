@@ -71,7 +71,7 @@ export function App({ initialPath }: AppProps) {
   const [minKB, setMinKB] = useState<number>(preset.minKB);
   const [maxKB, setMaxKB] = useState<number>(preset.maxKB);
   const [addDateStamp, setAddDateStamp] = useState<boolean>(preset.id === 'ssc-photo');
-  const [stampName, setStampName] = useState<string>('');
+  const [stampName, setStampName] = useState<string>('formkitindia');
   const [stampDate, setStampDate] = useState<string>('18-12-2026');
   const [enhanceContrast, setEnhanceContrast] = useState<boolean>(false);
 
