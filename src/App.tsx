@@ -77,7 +77,8 @@ export function App() {
     setImgOutput(null);
     setPdfOutput(null);
     setErrorMsg('');
-    window.history.pushState(null, '', next.slug);
+    const base = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '');
+    window.history.pushState(null, '', `${base}${next.slug}`);
   };
 
   const runProcessing = async (activeSources: LoadedSource[], activePreset: PortalPreset) => {

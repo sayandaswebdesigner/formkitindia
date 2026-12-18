@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-const siteUrl = (process.env.SITE_URL || 'https://formkitindia.pages.dev').replace(/\/+$/, '');
+const siteUrl = (process.env.SITE_URL || 'https://sayandaswebdesigner.github.io/formkitindia').replace(/\/+$/, '');
 const distDir = path.resolve('dist');
 const templatePath = path.join(distDir, 'index.html');
 const baseHtml = fs.readFileSync(templatePath, 'utf8');

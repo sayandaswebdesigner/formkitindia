@@ -216,5 +216,5 @@ export const PORTAL_PRESETS: PortalPreset[] = [
 
 export function resolvePresetFromLocation(pathname: string): PortalPreset {
   const normalized = (pathname.endsWith('/') ? pathname : `${pathname}/`).toLowerCase();
-  return PORTAL_PRESETS.find((p) => p.slug === normalized) ?? PORTAL_PRESETS[0];
+  return PORTAL_PRESETS.find((p) => normalized === p.slug || normalized.endsWith(p.slug)) ?? PORTAL_PRESETS[0];
 }
