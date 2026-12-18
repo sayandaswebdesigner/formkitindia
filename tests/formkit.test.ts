@@ -2,6 +2,7 @@ import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import { PORTAL_PRESETS, resolvePresetFromLocation } from '../src/engines/portalPresets.ts';
 import { computeCoverCrop, validateCompliance } from '../src/engines/imageProcessor.ts';
+import { sanitizeAnalyticsConfig } from '../src/engines/analytics.ts';
 
 describe('FormKit India Engines', () => {
   it('resolves clean SEO portal slugs and default fallback', () => {
@@ -61,5 +62,15 @@ describe('FormKit India Engines', () => {
       assert.ok(p.faqs.length >= 4, `Expected >=4 FAQs on ${p.slug}`);
       assert.equal(resolvePresetFromLocation(`/formkitindia${p.slug}`).id, p.id);
     }
+  });
+
+  it('sanitizes analytics IDs cleanly and rejects invalid strings', () => {
+    const valid = sanitizeAnalyticsConfig({ gaId: ' g-99887766aa ', goatCode: 'FormKit-India', cfToken: 'abcdef1234567890abcdef12' });
+    assert.equal(valid.gaId, 'G-99887766AA');
+    assert.equal(valid.goatCode, 'formkit-india');
+    assert.equal(valid.cfToken, 'abcdef1234567890abcdef12');
+
+    const bad = sanitizeAnalyticsConfig({ gaId: 'invalid', goatCode: 'no spaces', cfToken: 'short' });
+    assert.deepEqual(bad, { gaId: '', goatCode: '', cfToken: '' });
   });
 });

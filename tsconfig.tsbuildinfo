@@ -1,1 +1,1 @@
-{"root":["./src/app.tsx","./src/entry-server.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/engines/imageprocessor.ts","./src/engines/pdfbuilder.ts","./src/engines/portalpresets.ts"],"version":"5.9.3"}
+{"root":["./src/app.tsx","./src/entry-server.tsx","./src/main.tsx","./src/vite-env.d.ts","./src/engines/analytics.ts","./src/engines/imageprocessor.ts","./src/engines/pdfbuilder.ts","./src/engines/portalpresets.ts"],"version":"5.9.3"}

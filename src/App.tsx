@@ -22,6 +22,7 @@ import {
   createSampleMarksheetCanvas,
   type PdfBuildOutput,
 } from './engines/pdfBuilder.ts';
+import { trackEvent, trackPageView } from './engines/analytics.ts';
 
 interface LoadedSource {
   name: string;
@@ -94,6 +95,7 @@ export function App({ initialPath }: AppProps) {
     if (canonicalEl) canonicalEl.setAttribute('href', `${window.location.origin}${withBase(preset.slug, baseUrl)}`);
     const ogTitle = document.querySelector('meta[property="og:title"]');
     if (ogTitle) ogTitle.setAttribute('content', preset.pageTitle);
+    trackPageView(withBase(preset.slug, baseUrl), preset.pageTitle);
   }, [preset, baseUrl]);
 
   const applyPreset = (next: PortalPreset) => {
@@ -122,6 +124,7 @@ export function App({ initialPath }: AppProps) {
         );
         setPdfOutput(out);
         setImgOutput(null);
+        trackEvent('file_processed', { preset: activePreset.id, kind: 'DOCUMENT_PDF' });
       } else {
         const out = await processImageToTargetKB(activeSources[0].element, {
           targetWidth,
@@ -135,6 +138,7 @@ export function App({ initialPath }: AppProps) {
         });
         setImgOutput(out);
         setPdfOutput(null);
+        trackEvent('file_processed', { preset: activePreset.id, kind: 'IMAGE_JPG' });
       }
     } catch (err) {
       setErrorMsg(err instanceof Error ? err.message : 'Processing error');
@@ -469,6 +473,12 @@ export function App({ initialPath }: AppProps) {
                   pdfOutput
                     ? `${preset.id}-${Math.round(pdfOutput.sizeBytes / 1024)}kb.pdf`
                     : `${preset.id}-${Math.round((imgOutput?.sizeBytes ?? 0) / 1024)}kb.jpg`
+                }
+                onClick={() =>
+                  trackEvent('file_downloaded', {
+                    preset: preset.id,
+                    kb: Math.round((pdfOutput?.sizeBytes ?? imgOutput?.sizeBytes ?? 0) / 1024),
+                  })
                 }
                 style={{ flex: 1 }}
               >

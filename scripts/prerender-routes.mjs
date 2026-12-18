@@ -4,7 +4,37 @@ import { pathToFileURL } from 'node:url';
 
 const siteUrl = (process.env.SITE_URL || 'https://sayandaswebdesigner.github.io/formkitindia').replace(/\/+$/, '');
 const googleVerify = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+const gaId = /^G-[A-Z0-9]{6,16}$/i.test((process.env.GA_MEASUREMENT_ID || process.env.VITE_GA_MEASUREMENT_ID || '').trim())
+  ? (process.env.GA_MEASUREMENT_ID || process.env.VITE_GA_MEASUREMENT_ID || '').trim().toUpperCase()
+  : '';
+const goatCode = /^[a-z0-9-]{2,40}$/i.test((process.env.GOATCOUNTER_CODE || process.env.VITE_GOATCOUNTER_CODE || '').trim())
+  ? (process.env.GOATCOUNTER_CODE || process.env.VITE_GOATCOUNTER_CODE || '').trim().toLowerCase()
+  : '';
+const cfToken = /^[a-f0-9]{16,64}$/i.test((process.env.CF_BEACON_TOKEN || process.env.VITE_CF_BEACON_TOKEN || '').trim())
+  ? (process.env.CF_BEACON_TOKEN || process.env.VITE_CF_BEACON_TOKEN || '').trim()
+  : '';
 const todayIso = new Date().toISOString().slice(0, 10);
+
+function buildAnalyticsTags() {
+  const tags = [];
+  if (gaId) {
+    tags.push(
+      `    <script async src="https://www.googletagmanager.com/gtag/js?id=${gaId}"></script>`,
+      `    <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${gaId}',{send_page_view:false});</script>`
+    );
+  }
+  if (goatCode) {
+    tags.push(
+      `    <script data-goatcounter="https://${goatCode}.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>`
+    );
+  }
+  if (cfToken) {
+    tags.push(
+      `    <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token":"${cfToken}"}'></script>`
+    );
+  }
+  return tags.length > 0 ? `${tags.join('\n')}\n` : '';
+}
 
 const distDir = path.resolve('dist');
 const ssrDir = path.resolve('dist-ssr');
@@ -63,8 +93,9 @@ function buildHeadTags(preset, canonicalUrl) {
   const verifyMeta = googleVerify
     ? `    <meta name="google-site-verification" content="${escapeHtml(googleVerify)}" />\n`
     : '';
+  const analyticsTags = buildAnalyticsTags();
 
-  return `${verifyMeta}    <meta name="keywords" content="${escapeHtml(preset.keywords)}" />
+  return `${verifyMeta}${analyticsTags}    <meta name="keywords" content="${escapeHtml(preset.keywords)}" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="FormKit India" />
     <meta property="og:locale" content="en_IN" />
