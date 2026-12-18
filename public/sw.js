@@ -1,5 +1,6 @@
-const CACHE_NAME = 'formkit-india-v1';
-const PRECACHE = ['/manifest.webmanifest', '/icon.svg'];
+const CACHE_NAME = 'formkit-india-v2';
+const BASE_URL = new URL('./', self.location.href).href;
+const PRECACHE = [`${BASE_URL}manifest.webmanifest`, `${BASE_URL}icon.svg`];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -24,11 +25,11 @@ self.addEventListener('fetch', (event) => {
         .then((res) => {
           if (res && res.status === 200) {
             const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put('/index.html', copy));
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
           }
           return res;
         })
-        .catch(() => caches.match('/index.html'))
+        .catch(() => caches.match(event.request).then((m) => m || caches.match(BASE_URL)))
     );
     return;
   }

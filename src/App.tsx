@@ -50,8 +50,21 @@ function formatTodayDDMMYYYY(): string {
   return `${dd}-${mm}-${yyyy}`;
 }
 
-export function App() {
-  const [preset, setPreset] = useState<PortalPreset>(() => resolvePresetFromLocation(window.location.pathname));
+export interface AppProps {
+  initialPath?: string;
+}
+
+function withBase(path: string, baseUrl = '/'): string {
+  const cleanBase = baseUrl.replace(/\/+$/, '');
+  if (path === '/') return `${cleanBase}/`;
+  return `${cleanBase}${path.startsWith('/') ? path : `/${path}`}`;
+}
+
+export function App({ initialPath }: AppProps) {
+  const baseUrl = import.meta.env.BASE_URL || '/';
+  const [preset, setPreset] = useState<PortalPreset>(() =>
+    resolvePresetFromLocation(initialPath ?? (typeof window !== 'undefined' ? window.location.pathname : '/'))
+  );
   const [sources, setSources] = useState<LoadedSource[]>([]);
   const [targetWidth, setTargetWidth] = useState<number>(preset.widthPx);
   const [targetHeight, setTargetHeight] = useState<number>(preset.heightPx);
@@ -59,7 +72,7 @@ export function App() {
   const [maxKB, setMaxKB] = useState<number>(preset.maxKB);
   const [addDateStamp, setAddDateStamp] = useState<boolean>(preset.id === 'ssc-photo');
   const [stampName, setStampName] = useState<string>('');
-  const [stampDate, setStampDate] = useState<string>(() => formatTodayDDMMYYYY());
+  const [stampDate, setStampDate] = useState<string>('18-12-2026');
   const [enhanceContrast, setEnhanceContrast] = useState<boolean>(false);
 
   const [imgOutput, setImgOutput] = useState<ProcessedImageOutput | null>(null);
@@ -70,10 +83,18 @@ export function App() {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
   useEffect(() => {
+    setStampDate(formatTodayDDMMYYYY());
+  }, []);
+
+  useEffect(() => {
     document.title = preset.pageTitle;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', preset.metaDescription);
-  }, [preset]);
+    const canonicalEl = document.querySelector('link[rel="canonical"]');
+    if (canonicalEl) canonicalEl.setAttribute('href', `${window.location.origin}${withBase(preset.slug, baseUrl)}`);
+    const ogTitle = document.querySelector('meta[property="og:title"]');
+    if (ogTitle) ogTitle.setAttribute('content', preset.pageTitle);
+  }, [preset, baseUrl]);
 
   const applyPreset = (next: PortalPreset) => {
     setPreset(next);
@@ -187,13 +208,20 @@ export function App() {
   return (
     <div className="shell">
       <header className="topbar">
-        <div className="brand">
+        <a
+          href={withBase('/', baseUrl)}
+          className="brand brand-link"
+          onClick={(e) => {
+            e.preventDefault();
+            applyPreset(PORTAL_PRESETS[0]);
+          }}
+        >
           <div className="brand-mark mono">FK</div>
           <div>
-            <h1 className="display">FormKit India</h1>
+            <span className="brand-title display">FormKit India</span>
             <p>Zero-Upload Exam Photo, Signature &amp; Target-KB PDF Kit</p>
           </div>
-        </div>
+        </a>
 
         <div className="top-badges">
           <span className="privacy-pill">
@@ -208,7 +236,7 @@ export function App() {
       </header>
 
       <section className="hero">
-        <h2 className="display">{preset.heroTitle}</h2>
+        <h1 className="display">{preset.heroTitle}</h1>
         <p>
           Pick an official Indian exam or scholarship preset below, upload your photo or marksheet (stays 100% inside your phone), verify the green compliance check, and download cleanly with zero spam ads.
         </p>
@@ -216,15 +244,18 @@ export function App() {
 
       <nav className="portal-strip" aria-label="Portal Presets">
         {PORTAL_PRESETS.map((p) => (
-          <button
+          <a
             key={p.id}
-            type="button"
+            href={withBase(p.slug, baseUrl)}
             className={`portal-link ${p.id === preset.id ? 'active' : ''}`}
-            onClick={() => applyPreset(p)}
+            onClick={(e) => {
+              e.preventDefault();
+              applyPreset(p);
+            }}
           >
             {p.outputKind === 'DOCUMENT_PDF' ? <FileText size={14} /> : <ImageIcon size={14} />}
             {p.label}
-          </button>
+          </a>
         ))}
       </nav>
 
@@ -449,31 +480,92 @@ export function App() {
         </div>
       </main>
 
-      <section className="seo-guide">
-        <h3 className="display" style={{ margin: 0, fontSize: '1.25rem' }}>
-          Official Indian Portal Document Rules (Quick Reference)
-        </h3>
-        <div className="guide-cols" style={{ fontSize: '0.85rem', color: '#475569', lineHeight: 1.55 }}>
+      <section className="seo-guide" aria-label={`${preset.portalGroup} Rules, Size Table and FAQs`}>
+        <h2 className="display" style={{ margin: 0, fontSize: '1.3rem' }}>
+          {preset.label} — Official Rules &amp; Checklist
+        </h2>
+        <div className="guide-cols" style={{ fontSize: '0.85rem', color: '#475569', lineHeight: 1.6 }}>
+          <div>
+            <strong>Portal Checklist ({preset.portalGroup}):</strong>
+            <ul style={{ margin: '6px 0 0', paddingLeft: 18 }}>
+              {preset.tips.map((tip) => (
+                <li key={tip} style={{ marginBottom: 4 }}>{tip}</li>
+              ))}
+            </ul>
+          </div>
           <div>
             <strong>Why Zero-Upload Matters for Students:</strong> Most online compressors upload your Aadhaar, PAN, marksheet, and signature onto remote servers. FormKit India processes every pixel inside your browser memory—so your files work even in Airplane mode after initial load.
           </div>
-          <div>
-            <strong>Direct Portal Pages:</strong>
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-              {uniqueSlugRoutes.map((r) => (
-                <a
-                  key={r.slug}
-                  href={r.slug}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    applyPreset(r);
-                  }}
-                  style={{ color: '#1E3A8A', fontWeight: 600 }}
-                >
-                  {r.portalGroup}
-                </a>
+        </div>
+
+        <div style={{ marginTop: 18, overflowX: 'auto' }}>
+          <h3 className="display" style={{ margin: '0 0 8px', fontSize: '1.05rem' }}>
+            2026 Indian Exam Photo, Signature &amp; PDF Quick Size Chart
+          </h3>
+          <table className="spec-table">
+            <thead>
+              <tr>
+                <th>Exam / Portal</th>
+                <th>Document Type</th>
+                <th>Target File Size</th>
+                <th>Dimensions (px)</th>
+              </tr>
+            </thead>
+            <tbody>
+              {PORTAL_PRESETS.map((p) => (
+                <tr key={p.id}>
+                  <td>
+                    <a
+                      href={withBase(p.slug, baseUrl)}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        applyPreset(p);
+                        window.scrollTo({ top: 0, behavior: 'smooth' });
+                      }}
+                    >
+                      {p.label}
+                    </a>
+                  </td>
+                  <td>{p.documentType}</td>
+                  <td className="mono">{p.minKB}–{p.maxKB} KB</td>
+                  <td className="mono">{p.widthPx} × {p.heightPx} px</td>
+                </tr>
               ))}
-            </div>
+            </tbody>
+          </table>
+        </div>
+
+        <div style={{ marginTop: 18 }}>
+          <h3 className="display" style={{ margin: '0 0 10px', fontSize: '1.05rem' }}>
+            Frequently Asked Questions ({preset.portalGroup})
+          </h3>
+          <div className="faq-grid">
+            {preset.faqs.map((faq) => (
+              <details key={faq.q} className="faq-item" open>
+                <summary>{faq.q}</summary>
+                <p>{faq.a}</p>
+              </details>
+            ))}
+          </div>
+        </div>
+
+        <div style={{ marginTop: 16 }}>
+          <strong>Direct Exam &amp; PDF Tool Pages:</strong>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 8 }}>
+            {uniqueSlugRoutes.map((r) => (
+              <a
+                key={r.slug}
+                href={withBase(r.slug, baseUrl)}
+                className={`hub-chip ${r.slug === preset.slug ? 'active' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  applyPreset(r);
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                }}
+              >
+                {r.label}
+              </a>
+            ))}
           </div>
         </div>
       </section>

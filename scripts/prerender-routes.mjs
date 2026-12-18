@@ -1,89 +1,143 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const siteUrl = (process.env.SITE_URL || 'https://sayandaswebdesigner.github.io/formkitindia').replace(/\/+$/, '');
-const distDir = path.resolve('dist');
-const templatePath = path.join(distDir, 'index.html');
-const baseHtml = fs.readFileSync(templatePath, 'utf8');
+const googleVerify = (process.env.GOOGLE_SITE_VERIFICATION || '').trim();
+const todayIso = new Date().toISOString().slice(0, 10);
 
-const ROUTES = [
-  {
-    slug: 'upsc-photo-signature-resizer',
-    title: 'UPSC Photo & Signature Resizer (20–300 KB, 350–1000 px) | FormKit India',
-    description:
-      'Resize UPSC Civil Services, NDA & CDS photo & signature between 20 KB and 300 KB (500×500 px) 100% locally in your browser without uploading.',
-  },
-  {
-    slug: 'ssc-photo-date-stamp-resizer',
-    title: 'SSC Photo Resizer 20KB to 50KB With Name & Date Stamp | FormKit India',
-    description:
-      'Free zero-upload SSC photo resizer (20–50 KB) with 1-tap Name & Date Photo Taken white strip plus 10–20 KB signature preset.',
-  },
-  {
-    slug: 'icai-ssp-photo-signature-converter',
-    title: 'ICAI SSP Photo & Signature Size Converter (CA Registration/Exam) | FormKit India',
-    description:
-      'Convert photo & signature for ICAI SSP CA Foundation, Inter & Final registration and exam forms (20–50 KB JPG) offline without uploading.',
-  },
-  {
-    slug: 'wb-svmcm-pdf-photo-compressor',
-    title: 'WB SVMCM Marksheet & Income Certificate PDF Compressor Under 400 KB | FormKit India',
-    description:
-      'Convert & compress WB SVMCM Scholarship marksheets, bank passbook & income certificates into a single PDF under 400 KB offline on your phone.',
-  },
-  {
-    slug: 'ibps-banking-photo-thumb-signature',
-    title: 'IBPS & SBI Photo, Signature, Thumb & Declaration Resizer | FormKit India',
-    description:
-      'Exact IBPS & SBI form resizer: 200×230 px Photo (20–50 KB), Signature (10–20 KB) & Handwritten Declaration (50–100 KB).',
-  },
-  {
-    slug: 'reduce-pdf-under-200kb',
-    title: 'Reduce Image Scans to PDF Under 200 KB Offline (Zero Upload) | FormKit India',
-    description:
-      'Turn phone camera photos or marksheet scans into a crisp A4 PDF strictly under 200 KB without uploading Aadhaar or documents to any server.',
-  },
-  {
-    slug: 'jpg-to-pdf-under-300kb',
-    title: 'JPG to PDF Under 300 KB Online Without Server Upload | FormKit India',
-    description: 'Convert one or multiple JPG/PNG certificate photos into a single PDF under 300 KB offline.',
-  },
-];
+const distDir = path.resolve('dist');
+const ssrDir = path.resolve('dist-ssr');
+const templatePath = path.join(distDir, 'index.html');
+const baseTemplate = fs.readFileSync(templatePath, 'utf8');
+
+const serverEntryUrl = pathToFileURL(path.join(ssrDir, 'entry-server.js')).href;
+const { render, PORTAL_PRESETS } = await import(serverEntryUrl);
 
 function escapeHtml(str) {
-  return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
 }
 
-for (const route of ROUTES) {
-  const canonicalUrl = `${siteUrl}/${route.slug}/`;
-  const html = baseHtml
-    .replace(/<title>.*?<\/title>/, `<title>${escapeHtml(route.title)}</title>`)
-    .replace(
-      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/,
-      `<meta name="description" content="${escapeHtml(route.description)}" />`
-    )
-    .replace('</head>', `  <link rel="canonical" href="${canonicalUrl}" />\n  </head>`);
+function buildHeadTags(preset, canonicalUrl) {
+  const ogImage = `${siteUrl}/og-cover.svg`;
+  const appSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'WebApplication',
+    name: preset.heroTitle,
+    url: canonicalUrl,
+    applicationCategory: 'UtilitiesApplication',
+    operatingSystem: 'Any',
+    inLanguage: 'en-IN',
+    isAccessibleForFree: true,
+    featureList: [
+      preset.ruleSummary,
+      '100% browser-side processing with zero file upload',
+      'Live Indian exam compliance verification check',
+    ],
+    offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
+  };
+  const faqSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: preset.faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  };
+  const breadcrumbSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'FormKit India Home', item: `${siteUrl}/` },
+      ...(canonicalUrl !== `${siteUrl}/`
+        ? [{ '@type': 'ListItem', position: 2, name: preset.label, item: canonicalUrl }]
+        : []),
+    ],
+  };
 
-  const outDir = path.join(distDir, route.slug);
+  const verifyMeta = googleVerify
+    ? `    <meta name="google-site-verification" content="${escapeHtml(googleVerify)}" />\n`
+    : '';
+
+  return `${verifyMeta}    <meta name="keywords" content="${escapeHtml(preset.keywords)}" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="FormKit India" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="${escapeHtml(preset.pageTitle)}" />
+    <meta property="og:description" content="${escapeHtml(preset.metaDescription)}" />
+    <meta property="og:url" content="${canonicalUrl}" />
+    <meta property="og:image" content="${ogImage}" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="${escapeHtml(preset.pageTitle)}" />
+    <meta name="twitter:description" content="${escapeHtml(preset.metaDescription)}" />
+    <meta name="twitter:image" content="${ogImage}" />
+    <link rel="canonical" href="${canonicalUrl}" />
+    <script type="application/ld+json">${JSON.stringify(appSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(faqSchema)}</script>
+    <script type="application/ld+json">${JSON.stringify(breadcrumbSchema)}</script>`;
+}
+
+function renderFullPage(preset, canonicalUrl, routePath) {
+  const ssrHtml = render(routePath);
+  const headExtras = buildHeadTags(preset, canonicalUrl);
+  return baseTemplate
+    .replace(/<title>.*?<\/title>/s, `<title>${escapeHtml(preset.pageTitle)}</title>`)
+    .replace(
+      /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
+      `<meta name="description" content="${escapeHtml(preset.metaDescription)}" />`
+    )
+    .replace('</head>', `${headExtras}\n  </head>`)
+    .replace('<!--ssr-outlet-->', ssrHtml);
+}
+
+for (const preset of PORTAL_PRESETS) {
+  const slug = preset.slug.replace(/^\/+|\/+$/g, '');
+  const canonicalUrl = `${siteUrl}/${slug}/`;
+  const html = renderFullPage(preset, canonicalUrl, preset.slug);
+  const outDir = path.join(distDir, slug);
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-fs.writeFileSync(
-  templatePath,
-  baseHtml.replace('</head>', `  <link rel="canonical" href="${siteUrl}/" />\n  </head>`),
-  'utf8'
-);
+const homePreset = {
+  ...PORTAL_PRESETS[0],
+  pageTitle: 'FormKit India — Zero-Upload Exam Photo, Signature & Target-KB PDF Kit',
+  metaDescription:
+    '100% private client-side resizer & PDF compressor for SSC (Name + Date Stamp), UPSC, ICAI SSP, NEET, CUET, RRB, IBPS & WB SVMCM forms. Runs offline inside your phone browser.',
+};
+const rootHtml = renderFullPage(homePreset, `${siteUrl}/`, '/');
+fs.writeFileSync(templatePath, rootHtml, 'utf8');
+fs.writeFileSync(path.join(distDir, '404.html'), rootHtml, 'utf8');
 
-const allLocs = [`${siteUrl}/`, ...ROUTES.map((r) => `${siteUrl}/${r.slug}/`)];
-const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allLocs
-  .map((u) => `  <url><loc>${u}</loc></url>`)
+const allUrls = [
+  { loc: `${siteUrl}/`, priority: '1.0' },
+  ...PORTAL_PRESETS.map((p) => ({ loc: `${siteUrl}${p.slug}`, priority: '0.9' })),
+];
+const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${allUrls
+  .map((u) => `  <url><loc>${u.loc}</loc><lastmod>${todayIso}</lastmod><changefreq>weekly</changefreq><priority>${u.priority}</priority></url>`)
   .join('\n')}\n</urlset>\n`;
 fs.writeFileSync(path.join(distDir, 'sitemap.xml'), sitemapXml, 'utf8');
+
 fs.writeFileSync(
   path.join(distDir, 'robots.txt'),
   `User-agent: *\nAllow: /\n\nSitemap: ${siteUrl}/sitemap.xml\n`,
   'utf8'
 );
 
-console.log(`Prerendered ${ROUTES.length} FormKit India SEO route directories in dist/ for ${siteUrl}`);
+const llmsTxt = `# FormKit India — Zero-Upload Exam Photo, Signature & Target-KB PDF Kit
+
+> 100% browser-side document resizer & PDF builder for Indian competitive exams and scholarship portals. Zero server uploads.
+
+## Official Preset Pages
+${PORTAL_PRESETS.map((p) => `- [${p.label}](${siteUrl}${p.slug}): ${p.ruleSummary}`).join('\n')}
+`;
+fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');
+
+fs.rmSync(ssrDir, { recursive: true, force: true });
+
+console.log(`SSR prerendered ${PORTAL_PRESETS.length + 1} full FormKit India HTML pages in dist/ for ${siteUrl}`);

@@ -81,9 +81,16 @@ body {
   font-weight: 700;
 }
 
-.brand h1 {
+.brand-link {
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-title {
+  display: block;
   margin: 0;
   font-size: 1.24rem;
+  font-weight: 700;
   line-height: 1.1;
 }
 
@@ -130,6 +137,7 @@ body {
   margin: 18px 0 14px;
 }
 
+.hero h1,
 .hero h2 {
   margin: 0;
   font-size: clamp(1.35rem, 2.5vw, 1.95rem);
@@ -389,6 +397,77 @@ body {
   margin-top: 12px;
 }
 
+.spec-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.spec-table th,
+.spec-table td {
+  padding: 8px 10px;
+  text-align: left;
+  border-bottom: 1px solid var(--border);
+}
+
+.spec-table th {
+  background: var(--surface-soft);
+  color: var(--navy-dark);
+  font-weight: 700;
+}
+
+.spec-table a {
+  color: var(--navy);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.spec-table a:hover {
+  text-decoration: underline;
+}
+
+.faq-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.faq-item {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  background: #F8FAFC;
+}
+
+.faq-item summary {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--ink);
+}
+
+.faq-item p {
+  margin: 6px 0 0;
+  font-size: 0.81rem;
+  color: var(--muted);
+  line-height: 1.5;
+}
+
+.hub-chip {
+  text-decoration: none;
+  font-size: 0.77rem;
+  font-weight: 700;
+  color: var(--navy-dark);
+  background: var(--navy-soft);
+  padding: 6px 10px;
+  border-radius: 999px;
+}
+
+.hub-chip.active {
+  background: var(--navy);
+  color: #FFFFFF;
+}
+
 .footer {
   margin-top: 22px;
   padding: 14px 4px;
@@ -403,7 +482,8 @@ body {
 
 @media (max-width: 900px) {
   .grid-2,
-  .guide-cols {
+  .guide-cols,
+  .faq-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 }

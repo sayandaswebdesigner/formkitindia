@@ -2,13 +2,14 @@
   "name": "FormKit India — Zero-Upload Exam Photo & PDF Kit",
   "short_name": "FormKit India",
   "description": "Resize passport photos, add SSC Name & Date stamps, crop signatures, and build under-target-KB PDFs offline in your browser.",
-  "start_url": "/",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#F5F7FB",
   "theme_color": "#1E3A8A",
   "icons": [
     {
-      "src": "/icon.svg",
+      "src": "icon.svg",
       "sizes": "any",
       "type": "image/svg+xml",
       "purpose": "any maskable"

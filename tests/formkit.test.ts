@@ -50,4 +50,16 @@ describe('FormKit India Engines', () => {
     });
     assert.equal(failUnder.passed, false);
   });
+
+  it('has unique SEO slugs, titles, and FAQ coverage for all 15 exam presets', () => {
+    assert.equal(PORTAL_PRESETS.length, 15);
+    const slugs = new Set(PORTAL_PRESETS.map((p) => p.slug));
+    const titles = new Set(PORTAL_PRESETS.map((p) => p.pageTitle));
+    assert.equal(slugs.size, PORTAL_PRESETS.length);
+    assert.equal(titles.size, PORTAL_PRESETS.length);
+    for (const p of PORTAL_PRESETS) {
+      assert.ok(p.faqs.length >= 4, `Expected >=4 FAQs on ${p.slug}`);
+      assert.equal(resolvePresetFromLocation(`/formkitindia${p.slug}`).id, p.id);
+    }
+  });
 });
