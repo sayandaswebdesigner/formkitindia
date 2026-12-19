@@ -222,7 +222,7 @@ export function App({ initialPath }: AppProps) {
         >
           <div className="brand-mark mono">FK</div>
           <div>
-            <span className="brand-title display">FormKit India</span>
+            <span className="brand-title display">formkitindia</span>
             <p>Zero-Upload Exam Photo, Signature &amp; Target-KB PDF Kit</p>
           </div>
         </a>
@@ -504,7 +504,7 @@ export function App({ initialPath }: AppProps) {
             </ul>
           </div>
           <div>
-            <strong>Why Zero-Upload Matters for Students:</strong> Most online compressors upload your Aadhaar, PAN, marksheet, and signature onto remote servers. FormKit India processes every pixel inside your browser memory—so your files work even in Airplane mode after initial load.
+            <strong>Why Zero-Upload Matters for Students:</strong> Most online compressors upload your Aadhaar, PAN, marksheet, and signature onto remote servers. formkitindia processes every pixel inside your browser memory—so your files work even in Airplane mode after initial load.
           </div>
         </div>
 
@@ -582,7 +582,7 @@ export function App({ initialPath }: AppProps) {
 
       <footer className="footer">
         <div>
-          <strong>FormKit India</strong> — 100% Client-Side Photo, Signature &amp; Target-KB PDF Kit.
+          <strong>formkitindia</strong> — 100% Client-Side Photo, Signature &amp; Target-KB PDF Kit.
         </div>
         <div>Always cross-verify exact limits with your exam&apos;s latest official notification.</div>
       </footer>
@@ -603,7 +603,7 @@ export function App({ initialPath }: AppProps) {
           <div className="card" style={{ maxWidth: 480 }} onClick={(e) => e.stopPropagation()}>
             <h3 className="display" style={{ marginTop: 0 }}>Cyber Cafe Batch ZIP Mode (Optional Pro Slot)</h3>
             <p style={{ fontSize: '0.86rem', color: '#475569', lineHeight: 1.6 }}>
-              Individual photo, signature, and marksheet PDF processing on <strong>FormKit India</strong> is 100% free forever with zero ads blocking your download.
+              Individual photo, signature, and marksheet PDF processing on <strong>formkitindia</strong> is 100% free forever with zero ads blocking your download.
             </p>
             <p style={{ fontSize: '0.84rem', background: '#FEF3C7', padding: 10, borderRadius: 10, color: '#92400E', fontWeight: 600 }}>
               Monetization hook ready: connect a ₹49/month Razorpay/UPI unlock for Cyber Cafes batch-resizing 20+ applicant photos into one ZIP file.

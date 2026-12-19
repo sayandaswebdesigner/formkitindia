@@ -83,7 +83,7 @@ function buildHeadTags(preset, canonicalUrl) {
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'FormKit India Home', item: `${siteUrl}/` },
+      { '@type': 'ListItem', position: 1, name: 'formkitindia Home', item: `${siteUrl}/` },
       ...(canonicalUrl !== `${siteUrl}/`
         ? [{ '@type': 'ListItem', position: 2, name: preset.label, item: canonicalUrl }]
         : []),
@@ -97,7 +97,7 @@ function buildHeadTags(preset, canonicalUrl) {
 
   return `${verifyMeta}${analyticsTags}    <meta name="keywords" content="${escapeHtml(preset.keywords)}" />
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="FormKit India" />
+    <meta property="og:site_name" content="formkitindia" />
     <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="${escapeHtml(preset.pageTitle)}" />
     <meta property="og:description" content="${escapeHtml(preset.metaDescription)}" />
@@ -137,7 +137,7 @@ for (const preset of PORTAL_PRESETS) {
 
 const homePreset = {
   ...PORTAL_PRESETS[0],
-  pageTitle: 'FormKit India — Zero-Upload Exam Photo, Signature & Target-KB PDF Kit',
+  pageTitle: 'formkitindia — Zero-Upload Exam Photo, Signature & Target-KB PDF Kit',
   metaDescription:
     '100% private client-side resizer & PDF compressor for SSC (Name + Date Stamp), UPSC, ICAI SSP, NEET, CUET, RRB, IBPS & WB SVMCM forms. Runs offline inside your phone browser.',
 };
@@ -160,7 +160,7 @@ fs.writeFileSync(
   'utf8'
 );
 
-const llmsTxt = `# FormKit India — Zero-Upload Exam Photo, Signature & Target-KB PDF Kit
+const llmsTxt = `# formkitindia — Zero-Upload Exam Photo, Signature & Target-KB PDF Kit
 
 > 100% browser-side document resizer & PDF builder for Indian competitive exams and scholarship portals. Zero server uploads.
 
@@ -171,4 +171,4 @@ fs.writeFileSync(path.join(distDir, 'llms.txt'), llmsTxt, 'utf8');
 
 fs.rmSync(ssrDir, { recursive: true, force: true });
 
-console.log(`SSR prerendered ${PORTAL_PRESETS.length + 1} full FormKit India HTML pages in dist/ for ${siteUrl}`);
+console.log(`SSR prerendered ${PORTAL_PRESETS.length + 1} full formkitindia HTML pages in dist/ for ${siteUrl}`);

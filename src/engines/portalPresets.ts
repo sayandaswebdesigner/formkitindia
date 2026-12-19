@@ -39,7 +39,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 50,
     supportsDateStamp: true,
-    pageTitle: 'SSC Photo Resizer 20KB to 50KB With Name & Date Stamp | FormKit India',
+    pageTitle: 'SSC Photo Resizer 20KB to 50KB With Name & Date Stamp | formkitindia',
     metaDescription:
       'Free zero-upload SSC photo resizer (20–50 KB, 3.5x4.5 cm aspect) with 1-tap Name & Date Photo Taken white strip directly in your phone browser.',
     keywords: 'ssc photo resizer 20kb to 50kb with date, ssc cgl photo name date generator offline',
@@ -57,14 +57,14 @@ export const PORTAL_PRESETS: PortalPreset[] = [
       },
       {
         q: 'Can I add Name and Date of Photo Taken (DOP) on mobile without uploading?',
-        a: 'Yes. FormKit India draws the clean white bottom bar with your name and date inside your phone browser without sending your photo to any server.',
+        a: 'Yes. formkitindia draws the clean white bottom bar with your name and date inside your phone browser without sending your photo to any server.',
       },
       {
         q: 'Why does the SSC portal reject some compressed photos?',
-        a: 'Photos under 20 KB or in PNG/WEBP format are rejected automatically. FormKit India targets the exact 20–50 KB JPG window.',
+        a: 'Photos under 20 KB or in PNG/WEBP format are rejected automatically. formkitindia targets the exact 20–50 KB JPG window.',
       },
       {
-        q: 'Does FormKit India work offline inside a cyber cafe or weak-signal area?',
+        q: 'Does formkitindia work offline inside a cyber cafe or weak-signal area?',
         a: 'Yes. Once loaded, every resize and stamp runs locally in browser memory even with mobile data turned off.',
       },
     ],
@@ -81,7 +81,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 10,
     maxKB: 20,
     supportsDateStamp: false,
-    pageTitle: 'SSC Signature Resizer 10KB to 20KB (4×2 cm JPG) Offline | FormKit India',
+    pageTitle: 'SSC Signature Resizer 10KB to 20KB (4×2 cm JPG) Offline | formkitindia',
     metaDescription:
       'Resize SSC CGL, CHSL, MTS & GD signature cleanly to 10–20 KB JPG (4.0 × 2.0 cm ratio) offline without uploading to any website.',
     keywords: 'ssc signature resizer 10kb to 20kb, ssc cgl signature 4x2 cm converter',
@@ -99,7 +99,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
       },
       {
         q: 'How do I remove grey paper shadow from my mobile camera signature photo?',
-        a: 'Turn on the "Boost contrast" checkbox in FormKit India to brighten white paper while sharpening dark ink strokes.',
+        a: 'Turn on the "Boost contrast" checkbox in formkitindia to brighten white paper while sharpening dark ink strokes.',
       },
       {
         q: 'Why does SSC reject blurred or tiny-KB signatures?',
@@ -123,7 +123,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 300,
     supportsDateStamp: true,
-    pageTitle: 'UPSC Photo Resizer (20–300 KB, 350–1000 px) Zero Upload | FormKit India',
+    pageTitle: 'UPSC Photo Resizer (20–300 KB, 350–1000 px) Zero Upload | formkitindia',
     metaDescription:
       'Resize UPSC Civil Services, NDA & CDS photo between 20 KB and 300 KB (500×500 px) 100% locally in your browser without uploading.',
     keywords: 'upsc photo resizer 20kb to 300kb, upsc otr photo 350x350 500x500 converter',
@@ -137,7 +137,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     faqs: [
       {
         q: 'What pixel size does UPSC OTR accept for photos?',
-        a: 'UPSC specifies minimum 350 × 350 px and maximum 1000 × 1000 px in JPG format (FormKit India outputs clean 500 × 500 px right in the sweet spot).',
+        a: 'UPSC specifies minimum 350 × 350 px and maximum 1000 × 1000 px in JPG format (formkitindia outputs clean 500 × 500 px right in the sweet spot).',
       },
       {
         q: 'What if UPSC asks for Name & Date on the passport photo?',
@@ -165,23 +165,23 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 300,
     supportsDateStamp: false,
-    pageTitle: 'UPSC Signature Resizer (20–300 KB, 500×500 px) | FormKit India',
+    pageTitle: 'UPSC Signature Resizer (20–300 KB, 500×500 px) | formkitindia',
     metaDescription: 'Resize UPSC CSE, NDA & CDS signature cleanly between 20 KB and 300 KB (500×500 px) locally without uploading.',
     keywords: 'upsc signature resizer 20kb to 300kb, upsc otr signature 350x350 converter',
     heroTitle: 'UPSC Signature Resizer (20–300 KB)',
     ruleSummary: 'JPG · 20 KB to 300 KB · 500 × 500 px · Black ink on white paper',
     tips: [
-      'Sign cleanly three times if testing, then crop tightly before loading into FormKit India.',
+      'Sign cleanly three times if testing, then crop tightly before loading into formkitindia.',
       'UPSC OTR rejects signatures smaller than 20 KB or narrower than 350 px.',
       'Use "Boost contrast" to keep background spotless white.',
     ],
     faqs: [
       {
         q: 'Why must UPSC signatures be at least 20 KB?',
-        a: 'UPSC OTR rejects tiny 8–15 KB signatures with "File size must be between 20 KB and 300 KB". FormKit India targets >=20 KB automatically.',
+        a: 'UPSC OTR rejects tiny 8–15 KB signatures with "File size must be between 20 KB and 300 KB". formkitindia targets >=20 KB automatically.',
       },
       {
-        q: 'What resolution does FormKit India set for UPSC signature?',
+        q: 'What resolution does formkitindia set for UPSC signature?',
         a: '500 × 500 px, safely between UPSC’s 350 × 350 px minimum and 1000 × 1000 px maximum limits.',
       },
       {
@@ -189,7 +189,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
         a: 'Black ballpoint or gel ink on bright white unlined paper produces the sharpest scan.',
       },
       {
-        q: 'Does FormKit India save copies of my signature?',
+        q: 'Does formkitindia save copies of my signature?',
         a: 'No. Everything executes purely inside your device RAM.',
       },
     ],
@@ -206,7 +206,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 50,
     supportsDateStamp: false,
-    pageTitle: 'ICAI SSP Photo Size Converter (20–50 KB JPG for CA Exam) | FormKit India',
+    pageTitle: 'ICAI SSP Photo Size Converter (20–50 KB JPG for CA Exam) | formkitindia',
     metaDescription:
       'Convert photo for ICAI SSP CA Foundation, Inter & Final registration and exam forms (20–50 KB JPG, 320×400 px) offline without uploading.',
     keywords: 'icai ssp photo size converter, ca foundation ssp photo 20 to 50 kb, icai exam photo resizer',
@@ -248,7 +248,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 10,
     maxKB: 30,
     supportsDateStamp: false,
-    pageTitle: 'ICAI SSP Signature Resizer (10–30 KB JPG) | FormKit India',
+    pageTitle: 'ICAI SSP Signature Resizer (10–30 KB JPG) | formkitindia',
     metaDescription: 'Resize ICAI SSP CA Foundation, Inter & Final signature cleanly to 10–30 KB JPG offline without server upload.',
     keywords: 'icai ssp signature size, ca foundation ssp signature 10kb to 30kb',
     heroTitle: 'ICAI SSP Signature Converter (10–30 KB)',
@@ -268,7 +268,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
       },
       {
         q: 'Will this tool compress my signature without making it blurry?',
-        a: 'Yes—FormKit India binary-searches JPEG quality at crisp 360 × 140 px so strokes stay sharp.',
+        a: 'Yes—formkitindia binary-searches JPEG quality at crisp 360 × 140 px so strokes stay sharp.',
       },
       {
         q: 'Is any image data uploaded to external servers?',
@@ -288,7 +288,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 10,
     maxKB: 200,
     supportsDateStamp: true,
-    pageTitle: 'NEET UG & NTA Photo Resizer (10–200 KB Passport & Postcard) | FormKit India',
+    pageTitle: 'NEET UG & NTA Photo Resizer (10–200 KB Passport & Postcard) | formkitindia',
     metaDescription:
       'Resize NEET UG & NTA passport photo (10–200 KB JPG, white background, 80% face) offline directly inside your browser.',
     keywords: 'neet photo resizer 10kb to 200kb, nta passport photo size converter offline',
@@ -330,7 +330,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 10,
     maxKB: 200,
     supportsDateStamp: false,
-    pageTitle: 'CUET UG & JEE Main Photo Resizer (10–200 KB JPG) | FormKit India',
+    pageTitle: 'CUET UG & JEE Main Photo Resizer (10–200 KB JPG) | formkitindia',
     metaDescription: 'Free offline CUET UG and JEE Main passport photo converter (10–200 KB JPG) with automatic compliance checker.',
     keywords: 'cuet photo resizer 10kb to 200kb, jee main photo signature size converter',
     heroTitle: 'CUET UG & JEE Main Photo Resizer (10–200 KB)',
@@ -370,7 +370,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 30,
     maxKB: 70,
     supportsDateStamp: false,
-    pageTitle: 'RRB NTPC & Railway Photo Resizer (30–70 KB JPG) | FormKit India',
+    pageTitle: 'RRB NTPC & Railway Photo Resizer (30–70 KB JPG) | formkitindia',
     metaDescription: 'Resize Railway RRB NTPC, ALP & Group D photo strictly between 30 KB and 70 KB JPG offline in seconds.',
     keywords: 'rrb ntpc photo resizer 30kb to 70kb, railway exam photo size converter',
     heroTitle: 'RRB NTPC / Railway Photo Resizer (30–70 KB)',
@@ -390,10 +390,10 @@ export const PORTAL_PRESETS: PortalPreset[] = [
       },
       {
         q: 'Is mobile upload supported without desktop cyber cafes?',
-        a: 'Yes—FormKit India works directly on Android Chrome and iPhone Safari offline.',
+        a: 'Yes—formkitindia works directly on Android Chrome and iPhone Safari offline.',
       },
       {
-        q: 'Does FormKit India add any watermark?',
+        q: 'Does formkitindia add any watermark?',
         a: 'Never. Your downloaded JPG is 100% clean.',
       },
     ],
@@ -410,7 +410,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 50,
     supportsDateStamp: false,
-    pageTitle: 'IBPS & SBI Photo Resizer (200×230 px, 20–50 KB) | FormKit India',
+    pageTitle: 'IBPS & SBI Photo Resizer (200×230 px, 20–50 KB) | formkitindia',
     metaDescription:
       'Exact IBPS & SBI PO/Clerk form resizer: 200×230 px Photo (20–50 KB) and Left Thumb Impression (20–50 KB) offline without uploading.',
     keywords: 'ibps photo resizer 200x230, sbi po photo 20 to 50 kb converter',
@@ -434,7 +434,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
         a: 'Yes—set Width 140, Height 60, Min 10 KB, Max 20 KB and enable Boost Contrast.',
       },
       {
-        q: 'Does FormKit India send banking documents online?',
+        q: 'Does formkitindia send banking documents online?',
         a: 'No—everything processes locally inside your device browser.',
       },
     ],
@@ -451,7 +451,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 50,
     maxKB: 100,
     supportsDateStamp: false,
-    pageTitle: 'IBPS Handwritten Declaration Resizer (800×400 px, 50–100 KB) | FormKit India',
+    pageTitle: 'IBPS Handwritten Declaration Resizer (800×400 px, 50–100 KB) | formkitindia',
     metaDescription: 'Resize IBPS PO/Clerk and SBI handwritten declaration to exact 800×400 px and 50–100 KB JPG offline.',
     keywords: 'ibps handwritten declaration resizer 800x400, ibps declaration 50 to 100 kb',
     heroTitle: 'IBPS Handwritten Declaration Resizer (800×400 px)',
@@ -491,7 +491,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 5,
     maxKB: 100,
     supportsDateStamp: false,
-    pageTitle: 'GATE Exam Photo Resizer (480×640 px, 5–100 KB JPG) | FormKit India',
+    pageTitle: 'GATE Exam Photo Resizer (480×640 px, 5–100 KB JPG) | formkitindia',
     metaDescription: 'Resize GATE GOAPS application photograph to exact 480×640 px (3.5×4.5 cm aspect) between 5 KB and 100 KB offline.',
     keywords: 'gate photo resizer 480x640, gate goaps photo size converter',
     heroTitle: 'GATE Exam Photo Resizer (480×640 px)',
@@ -514,7 +514,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
         a: 'Yes, use our Under 300 KB PDF Builder preset right from the top bar.',
       },
       {
-        q: 'Does FormKit India cost anything?',
+        q: 'Does formkitindia cost anything?',
         a: 'No—individual resizing is 100% free forever with zero ads blocking your download.',
       },
     ],
@@ -531,7 +531,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 40,
     maxKB: 400,
     supportsDateStamp: false,
-    pageTitle: 'WB SVMCM Marksheet & Income Certificate PDF Compressor Under 400 KB | FormKit India',
+    pageTitle: 'WB SVMCM Marksheet & Income Certificate PDF Compressor Under 400 KB | formkitindia',
     metaDescription:
       'Convert & compress WB SVMCM Scholarship marksheets, bank passbook & income certificates into one clean PDF under 400 KB offline on your phone.',
     keywords: 'wb svmcm pdf compressor under 400kb, swami vivekananda scholarship marksheet pdf size',
@@ -539,7 +539,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     ruleSummary: 'PDF · 40 KB to 400 KB · Combine front & back marksheet images into 1 PDF locally',
     tips: [
       'WB SVMCM requires Madhyamik/HS marksheets (both sides if printed), Admission Receipt, Bank Passbook & Income Certificate strictly under 400 KB.',
-      'Select up to 6 camera photos at once—FormKit India packs them into a single crisp A4 PDF under 400 KB.',
+      'Select up to 6 camera photos at once—formkitindia packs them into a single crisp A4 PDF under 400 KB.',
     ],
     faqs: [
       {
@@ -548,10 +548,10 @@ export const PORTAL_PRESETS: PortalPreset[] = [
       },
       {
         q: 'Can I merge both sides of my HS / Sem marksheet into one PDF under 400 KB?',
-        a: 'Yes! Select both front and back photos together and FormKit India merges and compresses them cleanly below 400 KB.',
+        a: 'Yes! Select both front and back photos together and formkitindia merges and compresses them cleanly below 400 KB.',
       },
       {
-        q: 'Why is FormKit India safer for Aadhaar & Bank Passbook PDFs?',
+        q: 'Why is formkitindia safer for Aadhaar & Bank Passbook PDFs?',
         a: 'Unlike cloud PDF compressors, your personal bank passbook and income certificate never upload to any remote server.',
       },
       {
@@ -572,7 +572,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 200,
     supportsDateStamp: false,
-    pageTitle: 'Reduce Image Scans to PDF Under 200 KB Offline (Zero Upload) | FormKit India',
+    pageTitle: 'Reduce Image Scans to PDF Under 200 KB Offline (Zero Upload) | formkitindia',
     metaDescription:
       'Turn phone camera photos or marksheet scans into a crisp A4 PDF strictly under 200 KB without uploading Aadhaar or documents to any server.',
     keywords: 'reduce pdf size under 200kb offline, jpg to pdf 200kb converter zero upload',
@@ -580,16 +580,16 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     ruleSummary: 'PDF · 20 KB to 200 KB · A4 fit, multi-image merge, 100% browser-side',
     tips: [
       'Most Indian state scholarships, university admissions, and job portals enforce a 200 KB PDF limit.',
-      'Select up to 6 scans—FormKit India automatically balances JPEG quality so the final PDF lands safely below 200 KB.',
+      'Select up to 6 scans—formkitindia automatically balances JPEG quality so the final PDF lands safely below 200 KB.',
     ],
     faqs: [
       {
-        q: 'How does FormKit India keep a multi-page PDF strictly under 200 KB?',
+        q: 'How does formkitindia keep a multi-page PDF strictly under 200 KB?',
         a: 'Our browser engine scales pages to crisp A4 dimensions and steps down embedded image compression iteratively until total PDF bytes fall under 200 KB.',
       },
       {
         q: 'Is it safe to compress Aadhaar, PAN, or marksheets here?',
-        a: 'Yes—FormKit India never uploads any image or PDF over the network.',
+        a: 'Yes—formkitindia never uploads any image or PDF over the network.',
       },
       {
         q: 'Can I set a custom target like 100 KB or 150 KB?',
@@ -613,7 +613,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     minKB: 20,
     maxKB: 300,
     supportsDateStamp: false,
-    pageTitle: 'JPG to PDF Under 300 KB Online Without Server Upload | FormKit India',
+    pageTitle: 'JPG to PDF Under 300 KB Online Without Server Upload | formkitindia',
     metaDescription: 'Convert one or multiple JPG/PNG certificate photos into a single PDF under 300 KB offline directly inside your browser.',
     keywords: 'jpg to pdf under 300kb, marksheet photo to pdf 300kb zero upload',
     heroTitle: 'JPG / PNG to PDF Under 300 KB (Zero Upload)',
@@ -625,7 +625,7 @@ export const PORTAL_PRESETS: PortalPreset[] = [
     faqs: [
       {
         q: 'Does converting JPG to PDF under 300 KB add any logo or watermark?',
-        a: 'No—FormKit India produces completely clean, portal-ready A4 PDFs with zero watermarks.',
+        a: 'No—formkitindia produces completely clean, portal-ready A4 PDFs with zero watermarks.',
       },
       {
         q: 'Which portals use a 300 KB PDF limit?',
