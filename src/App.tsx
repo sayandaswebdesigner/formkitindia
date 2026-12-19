@@ -88,6 +88,16 @@ export function App({ initialPath }: AppProps) {
   }, []);
 
   useEffect(() => {
+    const normalizedBase = baseUrl.replace(/\/+$/, '');
+    const currentPath = window.location.pathname.replace(/\/+$/, '');
+    const isHome = currentPath === normalizedBase;
+    if (isHome) {
+      const homeUrl = `${window.location.origin}${normalizedBase}/`;
+      const canonicalEl = document.querySelector('link[rel="canonical"]');
+      if (canonicalEl) canonicalEl.setAttribute('href', homeUrl);
+      trackPageView(`${normalizedBase}/`, document.title);
+      return;
+    }
     document.title = preset.pageTitle;
     const desc = document.querySelector('meta[name="description"]');
     if (desc) desc.setAttribute('content', preset.metaDescription);
