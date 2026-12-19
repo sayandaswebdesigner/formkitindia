@@ -19,18 +19,22 @@ function stripTags(html) {
 }
 
 const sitemapPath = path.join(distDir, 'sitemap.xml');
+const sitemapUrlsPath = path.join(distDir, 'sitemap-urls.xml');
 const robotsPath = path.join(distDir, 'robots.txt');
 const llmsPath = path.join(distDir, 'llms.txt');
 const notFoundPath = path.join(distDir, '404.html');
 const indexNowPath = path.join(distDir, 'formkitindia-indexnow-6d8a4b1f.txt');
 
-for (const reqFile of [sitemapPath, robotsPath, llmsPath, notFoundPath, indexNowPath]) {
+for (const reqFile of [sitemapPath, sitemapUrlsPath, robotsPath, llmsPath, notFoundPath, indexNowPath]) {
   if (!fs.existsSync(reqFile)) {
     throw new Error(`SEO Audit failed: missing ${reqFile}`);
   }
 }
 
 const sitemap = fs.readFileSync(sitemapPath, 'utf8');
+if (fs.readFileSync(sitemapUrlsPath, 'utf8') !== sitemap) {
+  throw new Error('SEO Audit failed: sitemap-urls.xml does not match sitemap.xml');
+}
 const locs = [...sitemap.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 if (locs.length < 15) {
   throw new Error(`SEO Audit failed: expected >=15 sitemap URLs, got ${locs.length}`);
